@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Travel with Us</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Runs before the page is drawn, so there is no flash of the wrong theme
+        try {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        } catch (e) {}
+    </script>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand"><img src="Picture1.svg" alt="" width="30" height="40">Travel with Us</a>
+        <nav class="site-nav" id="siteNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="packages.html">Packages</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">&#127769;</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    </div>
+</header>
+
+<main class="section container">
+    <h1 class="section-title">Gallery</h1>
+    <p class="section-sub">A few moments from our tours.</p>
+
+    <div class="gallery">
+        <!-- ids spot1-spot3 match the "Explore" links on the home page -->
+        <figure id="spot1" class="reveal" style="--delay: 0s">
+            <img src="Igidae/color1.jpg" alt="Destination One" loading="lazy" >
+            <figcaption>Trail</figcaption>
+        </figure>
+        <figure id="spot2" class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/NEW.jpg" alt="Destination Two" loading="lazy">
+            <figcaption>Sea-Side</figcaption>
+        </figure>
+        <figure id="spot3" class="reveal" style="--delay: 0.2s">
+            <img src="Igidae/3.jpg" alt="Destination Three" loading="lazy">
+            <figcaption>Destination Three</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0s">
+            <img src="Igidae/4.jpg" alt="Photo 4" loading="lazy">
+            <figcaption>Photo 4</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/5.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 5</figcaption>
+        </figure>
+
+        </figure>
+    </div>
+</main>
+<a href="gallery2.html" class="btn btn-outline">View gallery-2</a>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div><h3>Travel with Us</h3><p>Beyond the Crowds, Into the Hidden Beauty.</p></div>
+        <div><h3>Contact</h3><p>521-73, UN-Pwengwa-ro, Nam-gu, Busan<br>+82-51-436-3241<br><a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSKjRFKMQqGHjZMzQpbdGHJVPTwlcBbBrHxSWBcdpmwqxHKCCdRTzgKpLXbQGQrwLjfCDkdL">travelwus@gmail.com</a></p></div>
+        <div><h3>Hours</h3><p>Mon–Sat 9:00–19:00</p></div>
+    </div>
+    <p class="copyright">&copy; <b>2026 Travel with Us</b></p>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

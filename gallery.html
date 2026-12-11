@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Travel with Us</title>
+    <link rel="stylesheet" href="new.css">
+    <script>
+        // Runs before the page is drawn, so there is no flash of the wrong theme
+        try {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        } catch (e) {}
+    </script>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand"><img src="Picture1.svg" alt="" width="30" height="40">Travel with Us</a>
+        <nav class="site-nav" id="siteNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="packages.html">Packages</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">&#127769;</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    </div>
+</header>
+
+<main class="section container">
+    <h1 class="section-title">Busan in Frames</h1>
+    <p class="section-sub">A few moments from our tours.</p>
+
+    <div class="gallery">
+        <!-- ids spot1-spot3 match the "Explore" links on the home page -->
+        <figure id="spot1" class="reveal" style="--delay: 0s">
+            <img src="Igidae/NEW.jpg" alt="Destination One" loading="lazy" >
+            <figcaption>Photo 1</figcaption>
+        </figure>
+        <figure id="spot2" class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/2.jpg" alt="Destination Two" loading="lazy">
+            <figcaption>Photo 2</figcaption>
+        </figure>
+        <figure id="spot3" class="reveal" style="--delay: 0.2s">
+            <img src="Dognae/nice.jpg" alt="Destination Three" loading="lazy">
+            <figcaption>Photo 3</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0s">
+            <img src="Igidae/br.jpg" alt="Photo 4" loading="lazy">
+            <figcaption>Photo 4</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/3.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 5</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/IMG-20261128-WA0001.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 6</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/5.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 7</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/ow.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 8</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/vint.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 9</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/color1.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 10</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/us.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 11</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/IMG-20261126-WA0009.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 12</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/BUSAN_ FISHING(8).jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 13</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/IMG-20261126-WA0017.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 14</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/20261128_150541.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 15</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/igig.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 16</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/Dong.jpg"Photo 5" loading="lazy">
+            <figcaption>Photo 17</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/guard.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 18</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/bell.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 19</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/ring.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 20</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/mar.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 21</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/dips.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 22</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/group.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 23</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/BUSAN_ FISHING(1).jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 24</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/shop.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 25</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/BUSAN_ FISHING(3).jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 26</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/rat.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 27</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/mo.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 28</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/BUSAN_ FISHING(6).jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 29</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Dognae/sus.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 30</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Igidae/BUSAN_ FISHING(7).jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 31</figcaption>
+        </figure>
+        <figure class="reveal" style="--delay: 0.1s">
+            <img src="Naewonjansan/bell2.jpg" alt="Photo 5" loading="lazy">
+            <figcaption>Photo 32</figcaption>
+        </figure>
+
+        
+
+        </figure>
+    </div>
+</main>
+<a href="gallery1.html" class="btn btn-outline">View gallery-1</a>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div><h3>Travel with Us</h3><p>Beyond the Crowds, Into the Hidden Beauty.</p></div>
+        <div><h3>Contact</h3><p>521-73, UN-Pwengwa-ro, Nam-gu, Busan<br>+82-51-436-3241<br><a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSKjRFKMQqGHjZMzQpbdGHJVPTwlcBbBrHxSWBcdpmwqxHKCCdRTzgKpLXbQGQrwLjfCDkdL">travelwus@gmail.com</a></p></div>
+        <div><h3>Hours</h3><p>Mon–Sat 9:00–19:00</p></div>
+    </div>
+    <p class="copyright">&copy; <b>2026 Travel with Us</b></p>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
