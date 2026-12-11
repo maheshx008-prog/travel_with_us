@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     
+ <!-- Load Leaflet (the picture frame) -->
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Travel with Us</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="new.css">
+    <script>
+        // Runs before the page is drawn, so there is no flash of the wrong theme
+        try {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        } catch (e) {}
+    </script>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand"><img src="Picture1.svg" alt="" width="30" height="40">Travel with Us</a>
+        <nav class="site-nav" id="siteNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="packages.html">Packages</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">&#127769;</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    </div>
+</header>
+
+
+
+
+<section class="hero-full">
+    <div class="container hero-grid">
+        <div class="video-row">
+
+        </div> 
+            <div class="card-grid packages-grid">
+                <article class="card">
+                    <img src="Igidae/ii.jpg" alt="Destination One">
+                    <div class="card-body">
+                        <h3>Day Tour</h3>
+                        <p><b></b>8:45 a.m : Bus Pickup <br>9 a.m : To Igidae. <br>9:30 ~ 12p.m : Igidae Tour. <br> 12:00 ~ 13:00 : On the way to Dongnae Market. <br>
+                        14:00 ~ 15:30 : Lunch nearby and go to Naewonjeongsan Temple. <br>15:30 ~ 17:00 : Learning lantern making and temple exploration. </p>
+                        <a href="#" class="btn">₩89,000</a>
+                
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="Naewonjansan/2.jpg" alt="Destination Two">
+                    <div class="card-body">
+                        <h3>Day Tour Plus</h3>
+                        <h3><b>***Premium***</b></h3>
+                        <p>After 17:00 Naewonjeongsan Temple <br> Stay Programme <br> From the dinner to the morning Breakfast <br> <br><i> (Overnight stay at the temple)</i>.</p><br>
+                        <br><a href="#" class="btn">₩130,000</a>
+                    
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+    
+<body>
+ <h1>Our Map</h1>
+ <div id="map" style="height:600px; width: 600px; margin-left: 10%;"></div>
+ <script>
+ // Create the map, centered on Busan, zoom level 12
+ var map = L.map("map").setView([35.18, 129.08], 12);
+ // Load the OpenStreetMap pictures
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+ // Add a pin
+ L.marker([35.2038, 129.0859]).addTo(map).bindPopup("Dongnae Market");
+ L.marker([35.1327, 129.1307]).addTo(map).bindPopup("Igidae Park");
+ L.marker([35.1265041, 129.0119823]).addTo(map).bindPopup("Naewonjeongsa Temple");
+
+ </script>
+</body>
+
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div><h3>Travel with Us</h3><p>Beyond the Crowds, Into the Hidden Beauty.</p></div>
+        <div><h3>Contact</h3><p>521-73, UN-Pwengwa-ro, Nam-gu, Busan<br>+82-51-436-3241<br><a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSKjRFKMQqGHjZMzQpbdGHJVPTwlcBbBrHxSWBcdpmwqxHKCCdRTzgKpLXbQGQrwLjfCDkdL">travelwus@gmail.com</a></p></div>
+        <div><h3>Hours</h3><p>Mon–Sat 9:00–19:00</p></div>
+    </div>
+    <p class="copyright">&copy; <b>2026 Travel with Us</b></p>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+<head>
+ <meta charset="utf-8">
+ <!-- Load Leaflet (the picture frame) -->
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+ <h1>My Map</h1>
+ <div id="map" style="height:400px; width: 400px; margin-left: 50%;"></div>
+ <script>
+ // Create the map, centered on Busan, zoom level 12
+ var map = L.map("map").setView([35.18, 129.08], 12);
+ // Load the OpenStreetMap pictures
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+ attribution: "© OpenStreetMap contributors"
+ }).addTo(map);
+ // Add a pin
+ L.marker([35.2038, 129.0859]).addTo(map).bindPopup("Dongnae Market");
+ L.marker([35.1327, 129.1307]).addTo(map).bindPopup("Igidae Park");
+ L.marker([35.1265041, 129.0119823]).addTo(map).bindPopup("Naewonjeongsa Temple");
+
+ </script>
+</body>

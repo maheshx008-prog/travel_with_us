@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel with Us</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="new.css">
+    
+    <script>
+        // Runs before the page is drawn, so there is no flash of the wrong theme
+        try {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        } catch (e) {}
+    </script>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand"><img src="Picture1.svg" alt="" width="30" height="40">Travel with Us</a>
+        <nav class="site-nav" id="siteNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="packages.html">Packages</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="faq.html">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">&#127769;</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+        
+    </div>
+</header>
+<div class="hero-text">
+            <div class="hero-quote">
+                <h1>Beyond the Crowds, Into the Hidden Beauty</h1>
+                <p>One day, three experiences: spirit, nature, taste.</p>
+                <a href="packages.html" class="btn">See our tours</a>
+                <a href="gallery.html" class="btn btn-outline">View gallery</a>
+                <a href="API/api.html" class="btn">AI</a>
+</div>
+<section class="section container">
+    <h2 class="section-title reveal">Our Team</h2>
+    <div class="card-grid">
+        <article class="card reveal" style="--delay: 0s"><div class="card-body"><h3>Kunwar Ankita</h3>
+       <a href="ankiprof.html"><img src="anki.png" alt=""></a> </div></article>
+        <article class="card reveal" style="--delay: 0.15s"><div class="card-body"><h3>Shrestha Susan</h3>
+      <a href="susprof.html"> <img src="sus.png" alt=""></a> </div></article>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div><h3>Travel with Us</h3><p>Beyond the Crowds, Into the Hidden Beauty.</p></div>
+        <div><h3>Contact</h3><p>521-73, UN-Pwengwa-ro, Nam-gu, Busan<br>+82-51-436-3241<br><a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSKjRFKMQqGHjZMzQpbdGHJVPTwlcBbBrHxSWBcdpmwqxHKCCdRTzgKpLXbQGQrwLjfCDkdL">travelwus@gmail.com</a></p></div>
+        <div><h3>Hours</h3><p>Mon–Sat 9:00–19:00</p></div>
+    </div>
+    <p class="copyright">&copy; <b>2026 Travel with Us</b></p>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
