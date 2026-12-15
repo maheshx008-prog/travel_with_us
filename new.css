@@ -62,7 +62,7 @@ box-shadow: var(--shadow); overflow: hidden; transition: transform 0.2s;
 .packages-hero { grid-template-columns: 3fr 2fr; }
 .packages-hero .video-row { min-height: 820px; }
 .video-row {
-position: relative; min-height: 340px; background: #12303a;
+position: relative; min-height: 340px; background: #6895a4;;
 border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
 }
 .video-row video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
