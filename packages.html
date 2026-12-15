@@ -117,26 +117,3 @@
 
 
 
-<head>
- <meta charset="utf-8">
- <!-- Load Leaflet (the picture frame) -->
- <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
- <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-</head>
-<body>
- <h1>My Map</h1>
- <div id="map" style="height:400px; width: 400px; margin-left: 50%;"></div>
- <script>
- // Create the map, centered on Busan, zoom level 12
- var map = L.map("map").setView([35.18, 129.08], 12);
- // Load the OpenStreetMap pictures
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
- attribution: "© OpenStreetMap contributors"
- }).addTo(map);
- // Add a pin
- L.marker([35.2038, 129.0859]).addTo(map).bindPopup("Dongnae Market");
- L.marker([35.1327, 129.1307]).addTo(map).bindPopup("Igidae Park");
- L.marker([35.1265041, 129.0119823]).addTo(map).bindPopup("Naewonjeongsa Temple");
-
- </script>
-</body>
