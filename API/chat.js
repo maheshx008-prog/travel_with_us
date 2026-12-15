@@ -1,8 +1,6 @@
 // ===================== SETTINGS =====================
-// Create a NEW key at https://console.groq.com/keys (revoke the old one first).
-const API_KEY = '';
-const MODEL = 'openai/gpt-oss-20b';
-const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+// Set this to the deployed Cloudflare Worker URL. Never put the Groq key here.
+const API_URL = 'https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev';
 const MAX_HISTORY = 20; // how many recent messages are sent each time
 
 // Business details. Verify each one before going live.
@@ -116,20 +114,16 @@ form.addEventListener('submit', async (e) => {
   const thinking = addMessage('Thinking...', 'model');
 
   try {
-    if (!API_KEY || API_KEY.startsWith('PASTE_')) {
-      throw new Error('The API key is not set in script.js.');
+    if (API_URL.includes('YOUR-WORKER') || API_URL.includes('YOUR-SUBDOMAIN')) {
+      throw new Error('The chat backend is not configured. Set the Worker URL in API/chat.js.');
     }
 
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${API_KEY.trim()}`,
       },
       body: JSON.stringify({
-        model: MODEL,
-        temperature: 0.3,
-        max_tokens: 2000,
         messages: [
           { role: 'system', content: SITE_CONTEXT },
           ...chatHistory.slice(-MAX_HISTORY),
