@@ -63,6 +63,40 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+const galleryDialog = document.getElementById('galleryDialog');
+const galleryDialogImage = document.getElementById('galleryDialogImage');
+const galleryDialogClose = document.getElementById('galleryDialogClose');
+
+if (galleryDialog && galleryDialogImage && galleryDialogClose) {
+  const galleryImages = document.querySelectorAll('.gallery img');
+
+  function openGalleryImage(image) {
+    galleryDialogImage.src = image.currentSrc || image.src;
+    galleryDialogImage.alt = image.alt;
+    galleryDialog.showModal();
+  }
+
+  galleryImages.forEach((image) => {
+    image.setAttribute('role', 'button');
+    image.setAttribute('tabindex', '0');
+    image.setAttribute('aria-haspopup', 'dialog');
+    image.setAttribute('aria-label', `Zoom ${image.alt}`);
+
+    image.addEventListener('click', () => openGalleryImage(image));
+    image.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openGalleryImage(image);
+      }
+    });
+  });
+
+  galleryDialogClose.addEventListener('click', () => galleryDialog.close());
+  galleryDialog.addEventListener('click', (event) => {
+    if (event.target === galleryDialog) galleryDialog.close();
+  });
+}
+
 function animateCount(el) {
   const target = Number(el.dataset.target);        // the number written in data-target
   const duration = 1500;                           // milliseconds
