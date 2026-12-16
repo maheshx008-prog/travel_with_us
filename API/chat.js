@@ -1,9 +1,8 @@
 // ===================== SETTINGS =====================
-// Create a NEW key at https://console.groq.com/keys (revoke the old one first).
-const API_KEY = '';
 const MODEL = 'openai/gpt-oss-20b';
 const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MAX_HISTORY = 20; // how many recent messages are sent each time
+const API_KEY_STORAGE_KEY = 'travel-with-us-groq-api-key';
 
 // Business details. Verify each one before going live.
 const EMAIL = 'travelwus@gmail.com';
@@ -15,10 +14,10 @@ const phoneText = PHONE ? `, call ${PHONE}` : '';
 // ===================== BOT KNOWLEDGE =====================
 const SITE_CONTEXT = `
 You are the assistant on the website of "Travel with US", a travel agency.
-And, Show an early message saying "Hello!, I'm Ai Agent helping from the Travel With US. How can I help you? 😊" similar like this in proper manner.
+
 
 RULES:
-- Answer only with the information below. If the answer is not here, say you don't know
+- Answer only with the information below and research about the VISIT-AREAS in the internet too. If the answer is not here, say you don't know
   and suggest emailing ${EMAIL}${phoneText}, or visiting the agency at: ${ADDRESS}.
 - Never invent prices, package contents, tour durations, opening times or itineraries.
   The only price information you have is the range given under PACKAGES.
@@ -36,54 +35,9 @@ PACKAGES: Prices start from 100,000 and go up to 1,000,000 KRW.
 
 VISIT-AREAS:
 
-Haeundae area (east coast)
-- Haeundae Beach (해운대해수욕장)
-- Dongbaek Island (동백섬)
-- Haeundae Blueline Park (해운대 블루라인파크), with the Sky Capsule and Beach Train
-- Cheongsapo (청사포) and Dalmaji Hill (달맞이길)
-- Centum City (센텀시티), with Shinsegae Centum City, Busan Cinema Center and BEXCO
-- Busan Aquarium (부산아쿠아리움)
-- Songjeong Beach (송정해수욕장)
-
-Gijang (far northeast)
-- Haedong Yonggungsa Temple (해동용궁사)
-- Lotte World Adventure Busan (롯데월드 어드벤처 부산)
-
-Gwangalli / Suyeong
-- Gwangalli Beach (광안리해수욕장) and Gwangan Bridge (광안대교)
-- Millak Waterside Park (민락수변공원)
-
-Nam-gu
-- Oryukdo Skywalk (오륙도 스카이워크)
-- Igidae Coastal Walk (이기대 해안산책로)
-- UN Memorial Cemetery (UN기념공원)
-
-Nampo / Jung-gu (old downtown)
-- Jagalchi Market (자갈치시장)
-- BIFF Square (BIFF광장)
-- Gukje Market (국제시장) and Bupyeong Kkangtong Market (부평깡통시장)
-- Yongdusan Park and Busan Tower (용두산공원)
-- 40 Steps Cultural Street (40계단 문화관광테마거리)
-- Bosu-dong Book Alley (보수동 책방골목)
-
-Yeongdo
-- Taejongdae (태종대)
-- Huinnyeoul Culture Village (흰여울문화마을)
-
-Seo-gu / Saha-gu (west)
-- Songdo Beach (송도해수욕장), Songdo Marine Cable Car (송도해상케이블카) and Songdo Skywalk (송도 구름산책로)
-- Gamcheon Culture Village (감천문화마을)
-- Dadaepo Beach and Sunset Fountain (다대포해수욕장, 꿈의 낙조분수)
-- Eulsukdo Island (을숙도)
-
-Geumjeong-gu / inland
-- Beomeosa Temple (범어사)
-- Geumjeongsanseong Fortress (금정산성)
-
-Busanjin-gu / Seomyeon
-- Seomyeon (서면) shopping and food district
-- Jeonpo Cafe Street (전포카페거리)
-- Busan Citizens Park (부산시민공원)
+- Igidae Park
+- Dongnae Market
+- Naewonjeongsa Temple
 `;
 
 // ===================== PAGE ELEMENTS =====================
@@ -91,8 +45,38 @@ const chat = document.getElementById('chat');
 const form = document.getElementById('form');
 const input = document.getElementById('input');
 const send = document.getElementById('send');
+const keyForm = document.getElementById('key-form');
+const keyInput = document.getElementById('api-key');
+const rememberKey = document.getElementById('remember-key');
+const keyStatus = document.getElementById('key-status');
 
 const chatHistory = []; // keeps the conversation so the bot remembers it
+
+let apiKey = '';
+
+const rememberedKey = sessionStorage.getItem(API_KEY_STORAGE_KEY);
+if (rememberedKey) {
+  apiKey = rememberedKey;
+  keyInput.value = rememberedKey;
+  rememberKey.checked = true;
+  send.disabled = false;
+  keyStatus.textContent = 'API key restored for this tab.';
+}
+
+keyForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const key = keyInput.value.trim();
+  if (!key) return;
+
+  apiKey = key;
+  if (rememberKey.checked) {
+    sessionStorage.setItem(API_KEY_STORAGE_KEY, key);
+  } else {
+    sessionStorage.removeItem(API_KEY_STORAGE_KEY);
+  }
+  send.disabled = false;
+  keyStatus.textContent = 'API key is ready. You can start chatting.';
+});
 
 function addMessage(text, cls) {
   const div = document.createElement('div');
@@ -116,15 +100,15 @@ form.addEventListener('submit', async (e) => {
   const thinking = addMessage('Thinking...', 'model');
 
   try {
-    if (!API_KEY || API_KEY.startsWith('PASTE_')) {
-      throw new Error('The API key is not set in script.js.');
+    if (!apiKey) {
+      throw new Error('Enter and use your Groq API key above before chatting.');
     }
 
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${API_KEY.trim()}`,
+        'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         model: MODEL,
