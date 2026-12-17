@@ -31,7 +31,7 @@ ABOUT: Travel with US is a travel agency in Busan, South Korea, open since 2026.
 HOURS: 9 a.m. to 9 p.m., every day.
 LOCATION: ${ADDRESS}.
 POLICIES: Tours longer than 2 days require a 40% advance payment.
-PACKAGES: Prices start from 100,000 and go up to 1,000,000 KRW.
+PACKAGES: Prices start from 89,000 and go up to 130,000 KRW.
 
 VISIT-AREAS:
 
