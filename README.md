@@ -96,8 +96,6 @@ Visit `http://localhost:8000`.
 | Markup   | HTML5                     |
 | Styling  | CSS3                      |
 | Behavior | Vanilla JavaScript        |
-| Backend  | <!-- TODO: fill in -->    |
-| Hosting  | <!-- TODO: fill in -->    |
 
 ---
 
