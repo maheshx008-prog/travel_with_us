@@ -1,4 +1,4 @@
-# ✈️ Travel With Us
+# ✈️ Travel With Us **(https://maheshx008-prog.github.io/travel_with_us/) 
 
 > A multi-page travel website showcasing destinations, tour packages, and photo galleries.
 
@@ -15,7 +15,7 @@
 
 ## 📖 About
 
-**Travel With Us** is a front-end travel website built with HTML, CSS, and JavaScript. (https://maheshx008-prog.github.io/travel_with_us/) It lets visitors:
+**Travel With Us** is a front-end travel website built with HTML, CSS, and JavaScript. It lets visitors:
 
 - Browse featured destinations
 - Explore travel packages
